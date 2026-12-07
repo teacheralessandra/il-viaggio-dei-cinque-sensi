@@ -1,4 +1,5 @@
 import { shuffleArray } from "../../core/RandomUtils.js";
+import { enableTouchDrag } from "../../core/TouchDragHelper.js";
 import { renderPratoArt, getPratoItem, spawnScentSparkles } from "./PratoArt.js";
 import { createPratoGameFrame } from "./PratoGameKit.js";
 
@@ -129,8 +130,16 @@ export function mountSmellSortTrial(playArea, { frame, itemId, category, onTrial
     });
   });
 
+  const cleanupTouchDrag = enableTouchDrag({
+    sourceEl: odorCard,
+    getTargets: () => baskets,
+    canDrag: () => !locked && active,
+    onDropTarget: (basketEl) => handleChoose(basketEl.dataset.basket, basketEl),
+  });
+
   return () => {
     active = false;
+    cleanupTouchDrag();
   };
 }
 

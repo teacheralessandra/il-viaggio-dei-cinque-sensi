@@ -79,7 +79,7 @@ export function createValleGameFrame(rootContainer, { title, totalTrials, api })
       <!-- Milo feedback flottante in basso a sinistra (felice / riflette / ascolta) -->
       <div
         data-role="milo-feedback"
-        class="hidden pointer-events-none fixed left-3 sm:left-6 bottom-3 sm:bottom-5 z-40 flex flex-col items-center bg-transparent animate-scene-in"
+        class="hidden pointer-events-none absolute left-3 sm:left-6 bottom-2 sm:bottom-4 z-40 flex flex-col items-center bg-transparent animate-scene-in"
       >
         <div
           data-role="milo-stars"

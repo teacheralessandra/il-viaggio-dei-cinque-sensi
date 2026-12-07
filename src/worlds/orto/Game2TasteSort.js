@@ -1,4 +1,5 @@
 import { shuffleArray, shuffleOptionsAvoidingRepeat } from "../../core/RandomUtils.js";
+import { enableTouchDrag } from "../../core/TouchDragHelper.js";
 import { TASTES, getOrtoItem, renderOrtoArt, spawnTasteSparkles } from "./OrtoArt.js";
 import { createOrtoGameFrame } from "./OrtoGameKit.js";
 
@@ -150,8 +151,16 @@ export function mountTasteSortTrial(playArea, { frame, itemId, targetTaste, bask
     });
   });
 
+  const cleanupTouchDrag = enableTouchDrag({
+    sourceEl: foodCard,
+    getTargets: () => basketEls,
+    canDrag: () => !locked && active,
+    onDropTarget: (basketEl) => handleChoose(basketEl.dataset.basket, basketEl),
+  });
+
   return () => {
     active = false;
+    cleanupTouchDrag();
   };
 }
 

@@ -71,6 +71,7 @@ export function mountWorldShell(container, context, { config, missions, finalCha
 
   // Contenitore dinamico per Intro / Hub Missioni / Gioco attivo
   const contentLayer = document.createElement("div");
+  contentLayer.setAttribute("data-role", "world-content");
   contentLayer.className = "relative z-10 w-full h-full flex flex-col items-center justify-center p-4 sm:p-6";
   stage.appendChild(contentLayer);
 
@@ -109,7 +110,7 @@ export function mountWorldShell(container, context, { config, missions, finalCha
     backdropTint.classList.add("bg-slate-950/15");
 
     contentLayer.innerHTML = `
-      <div class="w-full h-full flex flex-col items-center justify-between pt-20 sm:pt-24 pb-5 px-4">
+      <div data-role="world-intro" class="w-full h-full flex flex-col items-center justify-between pt-20 sm:pt-24 pb-5 px-4">
         <!-- Titolo compatto del mondo (ben staccato dal bordo superiore e dalle icone HUD agli angoli) -->
         <div
           class="inline-flex items-center gap-3 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r ${config.theme.badgeBg} border-4 border-white/90 shadow-xl"
@@ -193,9 +194,9 @@ export function mountWorldShell(container, context, { config, missions, finalCha
       const worldDone = storageManager.isWorldCompleted(config.id);
 
       contentLayer.innerHTML = `
-        <div class="w-full h-full flex flex-col items-center justify-between pt-20 sm:pt-24 pb-4 px-4 sm:px-8">
+        <div data-role="world-hub" class="w-full h-full flex flex-col items-center justify-between pt-20 sm:pt-24 pb-4 px-4 sm:px-8">
           <!-- Intestazione compatta con progresso stelle e pulsante rivedi Milo -->
-          <div class="w-full max-w-4xl flex items-center justify-between gap-3">
+          <div data-role="hub-header" class="w-full max-w-4xl flex items-center justify-between gap-3">
             <div
               class="inline-flex items-center gap-2.5 sm:gap-3 px-5 py-2 rounded-full bg-gradient-to-r ${config.theme.badgeBg} border-4 border-white/90 shadow-lg"
             >
@@ -232,8 +233,8 @@ export function mountWorldShell(container, context, { config, missions, finalCha
             </div>
           </div>
 
-          <!-- Griglia 4 segnaposto missioni -->
-          <div class="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 my-auto py-3">
+          <!-- Griglia 4 missioni -->
+          <div data-role="mission-grid" class="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 my-auto py-3">
             ${missions
               .map((mission, idx) => {
                 const isDone = completedFlags[idx];
@@ -280,7 +281,7 @@ export function mountWorldShell(container, context, { config, missions, finalCha
           </div>
 
           <!-- Footer: Sfida Finale dorata sbloccata SOLO quando tutte e 4 le missioni sono complete -->
-          <div class="min-h-16 flex flex-wrap items-center justify-center gap-3">
+          <div data-role="hub-footer" class="min-h-16 flex flex-wrap items-center justify-center gap-3">
             ${
               finalChallenge && allMissionsDone
                 ? `
@@ -383,6 +384,7 @@ export function mountWorldShell(container, context, { config, missions, finalCha
     contentLayer.innerHTML = "";
 
     const gameWrapper = document.createElement("div");
+    gameWrapper.setAttribute("data-role", "world-game-wrap");
     gameWrapper.className = "w-full h-full pt-16 sm:pt-20 pb-2 sm:pb-3 px-3 sm:px-4 flex flex-col min-h-0 overflow-hidden";
     contentLayer.appendChild(gameWrapper);
 
@@ -417,6 +419,7 @@ export function mountWorldShell(container, context, { config, missions, finalCha
     contentLayer.innerHTML = "";
 
     const gameWrapper = document.createElement("div");
+    gameWrapper.setAttribute("data-role", "world-game-wrap");
     gameWrapper.className = "w-full h-full pt-16 sm:pt-20 pb-2 sm:pb-3 px-3 sm:px-4 flex flex-col min-h-0 overflow-hidden";
     contentLayer.appendChild(gameWrapper);
 

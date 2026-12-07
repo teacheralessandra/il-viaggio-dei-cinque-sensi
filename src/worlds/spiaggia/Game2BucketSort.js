@@ -1,4 +1,5 @@
 import { shuffleArray, shuffleOptionsAvoidingRepeat } from "../../core/RandomUtils.js";
+import { enableTouchDrag } from "../../core/TouchDragHelper.js";
 import { TEXTURES, getSpiaggiaItem, renderSpiaggiaArt, spawnBeachSparkles } from "./SpiaggiaArt.js";
 import { createSpiaggiaGameFrame } from "./SpiaggiaGameKit.js";
 
@@ -150,8 +151,16 @@ export function mountBucketSortTrial(playArea, { frame, itemId, targetTexture, b
     });
   });
 
+  const cleanupTouchDrag = enableTouchDrag({
+    sourceEl: itemCard,
+    getTargets: () => bucketEls,
+    canDrag: () => !locked && active,
+    onDropTarget: (bucketEl) => handleChoose(bucketEl.dataset.bucket, bucketEl),
+  });
+
   return () => {
     active = false;
+    cleanupTouchDrag();
   };
 }
 

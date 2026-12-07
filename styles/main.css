@@ -23,14 +23,42 @@ body {
   background: #0f172a;
 }
 
-/* Contenitore scena sempre a schermo pieno (zero bande laterali) */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Palco principale sempre in proporzione esatta 16:9, centrato senza schiacciamenti né tagli */
+.game-stage-16-9 {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  max-width: 100vw;
+  max-height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+  container-name: stage;
+  background: #0f172a;
+}
+
+/* Contenitore scena adattato esattamente al palco 16:9 */
 .stage-fullscreen,
 .stage-16-9 {
   position: relative;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: 100% !important;
+  height: 100% !important;
   overflow: hidden;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+[draggable="true"] {
+  touch-action: none;
 }
 
 /* Cartello Titolo Home in stile Cartoon 3D (pergamena/legno chiaro caldo + cornice dorata e arancione) */
@@ -114,13 +142,15 @@ body {
 }
 
 .hud-btn {
-  width: clamp(44px, 4.4vw, 56px);
-  height: clamp(44px, 4.4vw, 56px);
+  width: clamp(44px, 4.6cqw, 56px);
+  height: clamp(44px, 4.6cqw, 56px);
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-size: clamp(1.2rem, 2.1cqw, 1.75rem);
   border: 3px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     0 5px 0 rgba(15, 23, 42, 0.28),
@@ -740,4 +770,255 @@ body {
   border-radius: 9999px;
   pointer-events: none;
   animation: sandGrainBurst 0.58s cubic-bezier(0.22, 0.88, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   RESPONSIVE SMARTPHONE & TABLET (Overlay rotazione verticale + Scala 16:9)
+   ========================================================================== */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rotate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 340px;
+  width: 100%;
+  padding: 1.75rem 1.5rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 4px solid #fbbf24;
+  box-shadow:
+    0 10px 0 rgba(180, 83, 9, 0.45),
+    0 20px 44px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.rotate-message {
+  margin: 0;
+  font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #78350f;
+}
+
+@keyframes rotatePhoneHint {
+  0%, 15%   { transform: rotate(0deg); }
+  45%, 70%  { transform: rotate(-90deg); }
+  90%, 100% { transform: rotate(0deg); }
+}
+
+.rotate-phone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotatePhoneHint 2.6s ease-in-out infinite;
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .rotate-overlay {
+    display: flex;
+  }
+}
+
+/* Adattamento fluido per smartphone in orizzontale (palco 16:9 compatto, altezza <= 520px) */
+@container stage (max-height: 520px) {
+  #hud-root {
+    top: 6px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .hud-pill {
+    padding: 3px 6px !important;
+    gap: 6px !important;
+  }
+
+  .btn-3d {
+    min-height: 44px;
+    font-size: clamp(0.9rem, 2.5cqw, 1.35rem) !important;
+    padding: 0.45rem 1.2rem !important;
+    border-width: 3px;
+    box-shadow:
+      0 5px 0 rgba(0, 0, 0, 0.24),
+      0 10px 18px rgba(0, 0, 0, 0.28),
+      inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .mission-card {
+    border-radius: 18px;
+    border-width: 3px;
+    padding: clamp(6px, 1.2cqw, 12px) !important;
+    box-shadow:
+      0 6px 0 rgba(15, 23, 42, 0.2),
+      0 10px 18px rgba(15, 23, 42, 0.25);
+  }
+
+  [data-role="prompt-bar"] {
+    padding: 4px 12px !important;
+    gap: 8px !important;
+    border-width: 3px !important;
+  }
+
+  [data-role="prompt-text"] {
+    font-size: clamp(0.75rem, 1.9cqw, 0.95rem) !important;
+  }
+
+  [data-role="speak-btn"] {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 1rem !important;
+  }
+
+  [data-role="milo-feedback"] img {
+    width: clamp(64px, 18cqh, 104px) !important;
+    height: clamp(64px, 18cqh, 104px) !important;
+  }
+
+  .memory-card-scene {
+    width: clamp(62px, 14.5cqw, 118px) !important;
+    height: clamp(62px, 26cqh, 118px) !important;
+    min-width: 62px !important;
+    min-height: 62px !important;
+  }
+
+  .memory-card-face {
+    border-radius: 14px;
+    border-width: 3px !important;
+  }
+
+  [data-role="back-btn"] {
+    min-height: 38px;
+    padding: 4px 10px !important;
+    font-size: 0.8rem !important;
+  }
+
+  [data-role="food-card"],
+  [data-role="odor-card"],
+  [data-role="beach-item-card"],
+  [data-role="food-showcase"],
+  [data-role="object-showcase"] {
+    width: clamp(82px, 24cqh, 124px) !important;
+    height: clamp(82px, 24cqh, 124px) !important;
+    min-width: 82px !important;
+    min-height: 82px !important;
+    padding: 6px !important;
+  }
+
+  [data-basket],
+  [data-bucket],
+  [data-taste-choice],
+  [data-texture-choice] {
+    min-height: 44px;
+    padding: 6px 10px !important;
+    border-radius: 18px !important;
+    border-width: 3px !important;
+  }
+
+  [data-shadow-slot],
+  [data-color-card] {
+    width: clamp(72px, 21cqh, 112px) !important;
+    height: clamp(72px, 21cqh, 112px) !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    padding: 6px !important;
+  }
+
+  [data-role="world-content"] {
+    padding: 4px 10px !important;
+  }
+
+  [data-role="world-intro"],
+  [data-role="world-hub"] {
+    padding-top: 50px !important;
+    padding-bottom: 4px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  [data-role="world-game-wrap"] {
+    padding-top: 48px !important;
+    padding-bottom: 2px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  [data-role="hub-header"] h2 {
+    font-size: 0.95rem !important;
+  }
+
+  [data-role="hub-header"] > div:first-child {
+    padding: 3px 12px !important;
+    border-width: 3px !important;
+  }
+
+  [data-role="mission-grid"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 4px 0 !important;
+    align-items: stretch !important;
+  }
+
+  [data-role="mission-grid"] .mission-card {
+    aspect-ratio: auto !important;
+    height: 100% !important;
+    padding: 6px 6px !important;
+    gap: 2px;
+  }
+
+  [data-role="mission-grid"] .mission-card > div:nth-child(2) {
+    font-size: 2rem !important;
+    margin: 2px 0 !important;
+    line-height: 1 !important;
+  }
+
+  [data-role="mission-grid"] .mission-card > div:first-child span:first-child {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.8rem !important;
+  }
+
+  [data-role="mission-grid"] .mission-card > div:first-child span:last-child {
+    font-size: 1.2rem !important;
+  }
+
+  [data-role="mission-grid"] .mission-card > div:last-child > div:first-child {
+    font-size: 0.72rem !important;
+    line-height: 1.12 !important;
+  }
+
+  [data-role="mission-grid"] .mission-card > div:last-child > div:last-child {
+    margin-top: 3px !important;
+    font-size: 0.65rem !important;
+    padding: 1px 8px !important;
+  }
+
+  [data-role="hub-footer"] {
+    min-height: 34px !important;
+  }
+}
+
+/* Ghost flottante durante il trascinamento con dito (touch drag & drop) */
+.touch-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) scale(1.08) !important;
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.45) !important;
+  opacity: 0.96;
 }

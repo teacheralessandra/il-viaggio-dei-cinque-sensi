@@ -1,3 +1,4 @@
+import { enableTouchDrag } from "../../core/TouchDragHelper.js";
 import { renderForestArt, getForestItem } from "./ForestArt.js";
 import { createBoscoGameFrame, shuffleArray, derangeOrder } from "./BoscoGameKit.js";
 
@@ -210,6 +211,7 @@ export function mountMultiShadowTrial(playArea, { pairs, onCorrectPair, onWrong,
     }
   };
 
+  const touchDragCleanups = [];
   colorCards.forEach((card) => {
     const id = card.dataset.colorCard;
     card.addEventListener("click", () => {
@@ -226,6 +228,19 @@ export function mountMultiShadowTrial(playArea, { pairs, onCorrectPair, onWrong,
       updateSelectionUI();
       e.dataTransfer?.setData("text/plain", id);
     });
+    touchDragCleanups.push(
+      enableTouchDrag({
+        sourceEl: card,
+        getTargets: () => shadowSlots,
+        canDrag: () => !matched.has(id) && !locked,
+        onDragStart: () => {
+          selectedId = id;
+          updateSelectionUI();
+        },
+        onDropTarget: (slotEl) => tryMatch(id, slotEl),
+        highlightClasses: ["bg-yellow-200", "ring-4", "ring-yellow-300"],
+      })
+    );
   });
 
   shadowSlots.forEach((slot) => {
@@ -252,6 +267,10 @@ export function mountMultiShadowTrial(playArea, { pairs, onCorrectPair, onWrong,
       tryMatch(draggedId, slot);
     });
   });
+
+  return () => {
+    touchDragCleanups.forEach((fn) => fn());
+  };
 }
 
 export function mountGame2Shadows(container, api) {
@@ -263,9 +282,14 @@ export function mountGame2Shadows(container, api) {
 
   let idx = 0;
   let active = true;
+  let trialCleanup = null;
 
   const runTrial = () => {
     if (!active) return;
+    if (typeof trialCleanup === "function") {
+      trialCleanup();
+      trialCleanup = null;
+    }
     if (idx >= GAME2_TRIALS.length) {
       api.completeMission();
       frame.showMissionSuccess({
@@ -295,7 +319,7 @@ export function mountGame2Shadows(container, api) {
         },
       });
     } else {
-      mountMultiShadowTrial(frame.playArea, {
+      trialCleanup = mountMultiShadowTrial(frame.playArea, {
         pairs: trial.pairs,
         onCorrectPair: () => frame.celebrateCorrect(),
         onWrong: () => frame.encourageRetry(),
@@ -311,6 +335,7 @@ export function mountGame2Shadows(container, api) {
 
   return () => {
     active = false;
+    if (typeof trialCleanup === "function") trialCleanup();
     frame.destroy();
   };
 }
