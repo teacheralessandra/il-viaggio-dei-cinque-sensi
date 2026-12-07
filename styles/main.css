@@ -1,0 +1,743 @@
+/* ==========================================================================
+   IL VIAGGIO DEI CINQUE SENSI — Stili Cartoon 3D & Layout LIM / Tablet / PC
+   ========================================================================== */
+
+:root {
+  --stage-radius: 20px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: manipulation;
+  background: #0f172a;
+}
+
+/* Contenitore scena sempre a schermo pieno (zero bande laterali) */
+.stage-fullscreen,
+.stage-16-9 {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Cartello Titolo Home in stile Cartoon 3D (pergamena/legno chiaro caldo + cornice dorata e arancione) */
+.home-title-sign {
+  background: linear-gradient(180deg, #fffbeb 0%, #fefce8 52%, #fef3c7 100%);
+  border: 5px solid #fbbf24;
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 4px #ea580c,
+    0 11px 0 #c2410c,
+    0 18px 38px rgba(15, 23, 42, 0.45),
+    0 0 30px rgba(251, 191, 36, 0.5),
+    inset 0 4px 10px rgba(255, 255, 255, 0.9),
+    inset 0 -6px 14px rgba(217, 119, 6, 0.22);
+}
+
+.home-title-word {
+  color: #ea580c;
+  -webkit-text-stroke: 1.8px #451a03;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #78350f,
+    0 5px 8px rgba(69, 26, 3, 0.32);
+}
+
+.home-title-letter {
+  display: inline-block;
+  -webkit-text-stroke: 1.8px #3b1c0a;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #3b1c0a,
+    0 5px 8px rgba(15, 23, 42, 0.28);
+}
+
+/* Pulsanti stile Cartoon 3D (tattili, grandi e invitanti) */
+.btn-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 9999px;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.25),
+    0 14px 28px rgba(0, 0, 0, 0.3),
+    inset 0 4px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+  cursor: pointer;
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.06);
+  box-shadow:
+    0 11px 0 rgba(0, 0, 0, 0.24),
+    0 18px 34px rgba(0, 0, 0, 0.35),
+    inset 0 4px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-3d:active {
+  transform: translateY(4px) scale(0.98);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.28),
+    0 6px 14px rgba(0, 0, 0, 0.25),
+    inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Pulsanti HUD tondi compatti */
+.hud-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.32);
+}
+
+.hud-btn {
+  width: clamp(44px, 4.4vw, 56px);
+  height: clamp(44px, 4.4vw, 56px);
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 5px 0 rgba(15, 23, 42, 0.28),
+    0 8px 16px rgba(15, 23, 42, 0.25),
+    inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+  cursor: pointer;
+}
+
+.hud-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+  filter: brightness(1.08);
+}
+
+.hud-btn:active {
+  transform: translateY(3px) scale(0.95);
+  box-shadow:
+    0 2px 0 rgba(15, 23, 42, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Hotspot interattivi della Mappa */
+.map-hotspot {
+  position: absolute;
+  border-radius: 26px;
+  cursor: pointer;
+  background: transparent;
+  border: 3px solid transparent;
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.map-hotspot:hover,
+.map-hotspot:focus-visible {
+  transform: scale(1.05);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 72%,
+    transparent 100%
+  );
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 24px 6px var(--hotspot-glow, rgba(255, 255, 255, 0.8)),
+    0 0 44px 10px var(--hotspot-glow, rgba(255, 255, 255, 0.45)),
+    inset 0 0 22px rgba(255, 255, 255, 0.38);
+  outline: none;
+}
+
+.map-hotspot:active {
+  transform: scale(0.99);
+}
+
+/* Mondo bloccato sulla Mappa (lucchetto dorato, non cliccabile per accedere) */
+.map-hotspot-locked {
+  cursor: not-allowed;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.34) 0%,
+    rgba(15, 23, 42, 0.14) 70%,
+    transparent 100%
+  );
+}
+
+.map-hotspot-locked:hover,
+.map-hotspot-locked:focus-visible {
+  transform: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.42) 0%,
+    rgba(15, 23, 42, 0.18) 70%,
+    transparent 100%
+  );
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: none;
+}
+
+.map-hotspot-locked:active {
+  transform: none;
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-10deg); }
+  45% { transform: translateX(6px) rotate(10deg); }
+  70% { transform: translateX(-4px) rotate(-6deg); }
+  88% { transform: translateX(4px) rotate(6deg); }
+}
+
+.animate-lock-shake {
+  animation: lockShake 0.45s ease-in-out;
+}
+
+/* Video trasparente di Milo */
+.milo-video {
+  background: transparent !important;
+  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.38));
+}
+
+/* Card missioni stile cartoon 3D */
+.mission-card {
+  position: relative;
+  border-radius: 28px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 100%);
+  box-shadow:
+    0 10px 0 rgba(15, 23, 42, 0.2),
+    0 18px 34px rgba(15, 23, 42, 0.28);
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.mission-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow:
+    0 14px 0 rgba(15, 23, 42, 0.2),
+    0 24px 40px rgba(15, 23, 42, 0.35);
+}
+
+.mission-card:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow:
+    0 4px 0 rgba(15, 23, 42, 0.24),
+    0 10px 18px rgba(15, 23, 42, 0.22);
+}
+
+/* Animazioni leggere e giocose */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 0 rgba(180, 83, 9, 0.5),
+      0 0 22px rgba(250, 204, 21, 0.75);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow:
+      0 10px 0 rgba(180, 83, 9, 0.5),
+      0 0 38px rgba(250, 204, 21, 1);
+  }
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(0.6) rotate(-18deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(720deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.1s ease-in-out infinite;
+}
+
+.animate-star-pop {
+  animation: starPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-scene-in {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10%;
+  border-radius: 4px;
+  pointer-events: none;
+  animation: confettiFall var(--dur, 4.5s) linear var(--delay, 0s) infinite;
+}
+
+/* Sfondo festoso animato per la Scena Finale */
+.party-backdrop {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(253, 224, 71, 0.45), transparent 42%),
+    radial-gradient(circle at 80% 25%, rgba(244, 114, 182, 0.45), transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.45), transparent 48%),
+    linear-gradient(135deg, #4f46e5 0%, #9333ea 48%, #ec4899 100%);
+}
+
+/* ==========================================================================
+   MONDO 1 — IL BOSCO DELLA VISTA (Giochi & Animazioni)
+   ========================================================================== */
+.forest-silhouette {
+  filter:
+    brightness(0)
+    drop-shadow(0 0 3px rgba(253, 224, 71, 0.95))
+    drop-shadow(0 0 10px rgba(251, 191, 36, 0.7));
+}
+
+@keyframes foundHop {
+  0%   { transform: scale(1) translateY(0); }
+  35%  { transform: scale(1.32) translateY(-22px) rotate(-8deg); }
+  65%  { transform: scale(1.18) translateY(-6px) rotate(6deg); }
+  100% { transform: scale(1.12) translateY(0) rotate(0deg); }
+}
+
+.animate-found-hop {
+  animation: foundHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  filter: drop-shadow(0 0 16px rgba(250, 204, 21, 1));
+}
+
+@keyframes wrongWiggle {
+  0%, 100% { transform: translateX(0); }
+  22%      { transform: translateX(-10px) rotate(-3deg); }
+  50%      { transform: translateX(10px) rotate(3deg); }
+  76%      { transform: translateX(-6px) rotate(-2deg); }
+}
+
+.animate-wrong-wiggle {
+  animation: wrongWiggle 0.45s ease-in-out;
+}
+
+/* Sipario magico di foglie (Gioco 4: Il Mistero del Bosco) */
+@keyframes leafCurtainFall {
+  0%   { transform: translateY(-25%) rotate(0deg) scale(0.9); opacity: 0.95; }
+  50%  { transform: translateY(45%) rotate(180deg) scale(1.15); opacity: 1; }
+  100% { transform: translateY(115%) rotate(360deg) scale(0.95); opacity: 0.9; }
+}
+
+.magic-leaf-curtain {
+  background: radial-gradient(circle at center, rgba(22, 101, 52, 0.96) 0%, rgba(6, 78, 59, 0.98) 100%);
+  animation: fadeSlideUp 0.25s ease-out;
+}
+
+.curtain-leaf {
+  position: absolute;
+  top: -15%;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  animation: leafCurtainFall 1.9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Zona cliccabile per elemento scomparso (Gioco 4) */
+.ghost-spot-btn {
+  border: 4px dashed rgba(253, 224, 71, 0.55);
+  background: rgba(254, 249, 195, 0.16);
+  border-radius: 9999px;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ghost-spot-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(253, 224, 71, 0.95);
+  background: rgba(254, 249, 195, 0.34);
+}
+
+/* ==========================================================================
+   MONDO 2 — LA VALLE DEI SUONI (Onde sonore & Animazioni Elementi)
+   ========================================================================== */
+@keyframes soundWaveBounce {
+  0%, 100% { transform: scaleY(0.32); opacity: 0.65; }
+  50%      { transform: scaleY(1); opacity: 1; }
+}
+
+.sound-wave-bar {
+  width: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fef08a 0%, #38bdf8 100%);
+  transform-origin: center;
+  animation: soundWaveBounce 0.65s ease-in-out infinite;
+}
+
+@keyframes animalFestiveHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25%      { transform: translateY(-16px) scale(1.14) rotate(-5deg); }
+  55%      { transform: translateY(-4px) scale(1.06) rotate(4deg); }
+  80%      { transform: translateY(-10px) scale(1.1) rotate(-2deg); }
+}
+
+.animate-animal-hop {
+  animation: animalFestiveHop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+@keyframes waveRock {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25%      { transform: translateX(-6px) rotate(-4deg); }
+  75%      { transform: translateX(6px) rotate(4deg); }
+}
+
+.animate-wave-rock {
+  animation: waveRock 0.9s ease-in-out infinite;
+}
+
+@keyframes thunderFlash {
+  0%, 100% { filter: brightness(1); box-shadow: 0 0 0 rgba(250, 204, 21, 0); }
+  18%, 48% { filter: brightness(1.45); box-shadow: 0 0 36px rgba(250, 204, 21, 0.98); }
+  30%, 62% { filter: brightness(0.95); }
+}
+
+.animate-thunder-flash {
+  animation: thunderFlash 0.85s ease-in-out infinite;
+}
+
+@keyframes beeOrbit {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(10px, -10px) rotate(12deg); }
+  50%  { transform: translate(0, -16px) rotate(0deg); }
+  75%  { transform: translate(-10px, -8px) rotate(-12deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-bee-orbit {
+  animation: beeOrbit 0.8s linear infinite;
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg) scale(1.06); }
+  15%      { transform: rotate(-16deg) scale(1.1); }
+  30%      { transform: rotate(16deg) scale(1.1); }
+  45%      { transform: rotate(-12deg) scale(1.08); }
+  60%      { transform: rotate(12deg) scale(1.08); }
+  75%      { transform: rotate(-6deg) scale(1.06); }
+}
+
+.animate-bell-ring {
+  animation: bellRing 0.65s ease-in-out infinite;
+}
+
+@keyframes clockSpinHands {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-clock-tick svg .clock-minute-hand {
+  transform-origin: 50px 52px;
+  animation: clockSpinHands 0.95s linear infinite;
+}
+
+@keyframes scissorsSnip {
+  0%, 100% { transform: scale(1.04) rotate(0deg); }
+  50%      { transform: scale(1.14) rotate(-8deg) scaleY(0.92); }
+}
+
+.animate-scissors-snip {
+  animation: scissorsSnip 0.42s ease-in-out infinite;
+}
+
+@keyframes keysJingle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25%      { transform: rotate(-14deg) translateY(-5px); }
+  50%      { transform: rotate(12deg) translateY(-2px); }
+  75%      { transform: rotate(-10deg) translateY(-4px); }
+}
+
+.animate-keys-jingle {
+  animation: keysJingle 0.6s ease-in-out infinite;
+}
+
+@keyframes paperCrinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  30%      { transform: scale(0.92, 1.08) rotate(-5deg); }
+  60%      { transform: scale(1.08, 0.93) rotate(5deg); }
+}
+
+.animate-paper-crinkle {
+  animation: paperCrinkle 0.55s ease-in-out infinite;
+}
+
+@keyframes vacuumHum {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px) scale(1.04); }
+  75%      { transform: translateX(4px) scale(1.04); }
+}
+
+.animate-vacuum-hum {
+  animation: vacuumHum 0.25s linear infinite;
+}
+
+@keyframes fxRainFall {
+  0%   { transform: translateY(-10px); opacity: 0; }
+  25%  { opacity: 1; }
+  100% { transform: translateY(72px); opacity: 0; }
+}
+
+.fx-rain-drop {
+  position: absolute;
+  top: 6px;
+  font-size: 1.05rem;
+  pointer-events: none;
+  animation: fxRainFall 0.8s linear infinite;
+}
+
+@keyframes fxWindLeaf {
+  0%   { transform: translate(-18px, 6px) rotate(0deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(56px, -16px) rotate(220deg); opacity: 0; }
+}
+
+.fx-wind-leaf {
+  position: absolute;
+  font-size: 1.15rem;
+  pointer-events: none;
+  animation: fxWindLeaf 1.05s ease-in-out infinite;
+}
+
+@keyframes fxFootstepPop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  45%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
+}
+
+.fx-footstep {
+  position: absolute;
+  font-size: 1.25rem;
+  pointer-events: none;
+  animation: fxFootstepPop 0.75s ease-out infinite alternate;
+}
+
+@keyframes fxMusicFloat {
+  0%   { transform: translateY(8px) scale(0.7); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+}
+
+.fx-music-note {
+  position: absolute;
+  font-size: 1.15rem;
+  pointer-events: none;
+  animation: fxMusicFloat 0.95s ease-out infinite;
+}
+
+/* ==========================================================================
+   MONDO 3 — IL PRATO DEI PROFUMI (Onde profumo & Memory 3D)
+   ========================================================================== */
+@keyframes scentFloat {
+  0%   { transform: translateY(8px) scale(0.75); opacity: 0; }
+  35%  { opacity: 0.95; }
+  100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+}
+
+.fx-scent-sparkle {
+  position: absolute;
+  font-size: 1.2rem;
+  pointer-events: none;
+  animation: scentFloat 1.05s ease-out infinite;
+}
+
+.memory-card-scene {
+  perspective: 900px;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.memory-card-scene.is-flipped .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+}
+
+/* Sfondo illustrato full-screen del Prato dei Profumi (zero bande laterali) */
+.prato-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 48%, #4ade80 62%, #15803d 100%);
+}
+
+.prato-backdrop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes pratoSunSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pratoCloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50%      { transform: translateX(26px); }
+}
+
+@keyframes pratoButterflyBob {
+  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+  33%      { transform: translate(8px, -12px) rotate(4deg); }
+  66%      { transform: translate(-6px, -6px) rotate(-2deg); }
+}
+
+@keyframes pratoWingFlap {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.52); }
+}
+
+@keyframes pratoPollenRise {
+  0%   { transform: translateY(14px) scale(0.7); opacity: 0; }
+  30%  { opacity: 0.85; }
+  75%  { opacity: 0.7; }
+  100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
+}
+
+.prato-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pratoSunSpin 48s linear infinite;
+}
+
+.prato-cloud-slow {
+  animation: pratoCloudDrift 16s ease-in-out infinite;
+}
+
+.prato-cloud-mid {
+  animation: pratoCloudDrift 12s ease-in-out -4s infinite;
+}
+
+.prato-butterfly-bob {
+  animation: pratoButterflyBob 4.2s ease-in-out infinite;
+}
+
+.prato-butterfly-wings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pratoWingFlap 0.42s ease-in-out infinite;
+}
+
+.prato-pollen {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fef9c3 0%, #fde047 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(254, 240, 138, 0.9);
+  pointer-events: none;
+  animation: pratoPollenRise var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* ==========================================================================
+   MONDO 5 — LA SPIAGGIA DELLE SENSAZIONI (Animazione granelli di sabbia)
+   ========================================================================== */
+@keyframes sandGrainBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -30px))) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.fx-sand-grain {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: sandGrainBurst 0.58s cubic-bezier(0.22, 0.88, 0.36, 1) forwards;
+}

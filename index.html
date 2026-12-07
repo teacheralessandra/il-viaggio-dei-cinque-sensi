@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Il Viaggio dei Cinque Sensi</title>
+
+    <!-- Google Fonts: Fredoka (rotondo, stile cartoon 3D super leggibile per bambini di 6 anni) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              cartoon: ['"Fredoka"', "ui-rounded", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Stili personalizzati cartoon 3D, animazioni e layout LIM 16:9 -->
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+
+  <body
+    class="font-cartoon bg-slate-950 text-white antialiased select-none overflow-hidden w-screen h-screen"
+  >
+    <!-- Contenitore principale full-screen senza bande laterali -->
+    <div id="app" class="relative w-screen h-screen overflow-hidden">
+      <!-- HUD Superiore diviso agli angoli (sinistra: Home+Mappa; destra: Audio+Full Screen) -->
+      <header
+        id="hud-root"
+        class="fixed top-3 inset-x-3 sm:top-4 sm:inset-x-5 z-50 flex items-center justify-between pointer-events-none"
+        aria-label="Barra di navigazione rapida"
+      ></header>
+
+      <!-- Stage centrale a schermo pieno dove vengono montate le scene -->
+      <main
+        id="scene-root"
+        class="relative w-screen h-screen overflow-hidden"
+      ></main>
+
+      <!-- Layer modali globali (es. conferma reset progressi insegnante) -->
+      <div id="modal-root" class="fixed inset-0 z-[70] pointer-events-none"></div>
+    </div>
+
+    <!-- Avviso amichevole se aperto via file:// invece di server locale -->
+    <noscript>
+      <div class="p-6 text-center text-xl">
+        Attiva JavaScript per iniziare Il Viaggio dei Cinque Sensi!
+      </div>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
