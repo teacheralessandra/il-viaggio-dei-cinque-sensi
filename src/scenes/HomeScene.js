@@ -41,12 +41,12 @@ export function mountHomeScene(container, { router, previousRoute }) {
       class="absolute right-[2%] bottom-[1%] w-[30%] max-w-[400px] h-[54%] z-20 flex items-end justify-center cursor-pointer"
       title="Ascolta Milo"
     >
-      <!-- Piccolo fumetto visibile SOLO se il browser blocca l'autoplay sonoro -->
+      <!-- Fumetto VISIBILE DI DEFAULT sopra le orecchie di Milo finché non parte davvero l'audio -->
       <div
         data-role="milo-unmute-bubble"
-        class="hidden absolute top-1 sm:top-2 left-1/2 -translate-x-1/2 z-30 pointer-events-none select-none animate-float"
+        class="block opacity-100 absolute top-0 sm:top-1 left-1/2 -translate-x-1/2 z-40 pointer-events-none select-none animate-bounce"
       >
-        <div class="relative inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/95 border-4 border-amber-400 shadow-xl text-amber-950 font-bold text-xs sm:text-sm whitespace-nowrap">
+        <div class="relative inline-flex items-center gap-1.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white border-4 border-amber-400 shadow-[0_8px_22px_rgba(15,23,42,0.38)] text-amber-950 font-bold text-sm sm:text-base whitespace-nowrap">
           <span>Cliccami!</span>
           <span aria-hidden="true">🔊</span>
           <!-- Codina del fumetto verso le orecchie di Milo -->
@@ -76,23 +76,23 @@ export function mountHomeScene(container, { router, previousRoute }) {
 
   container.appendChild(stage);
 
-  // Avvio immediato con audio pieno (muted = false, volume = 1.0);
-  // SOLO se il browser blocca play() con audio (NotAllowedError), avvia in loop silenzioso
-  // e mostra il piccolo fumetto "Cliccami! 🔊" sopra le orecchie di Milo.
-  // Al primo clic/tocco ovunque sulla schermata Home (o su Milo), riavvia da capo con voce piena e nasconde il fumetto.
+  // Fumetto "Cliccami! 🔊" visibile di default all'apertura della Home:
+  // si nasconde SOLO se dopo 300ms risulta con certezza (!video.paused && !video.muted && video.volume > 0)
+  // oppure al primo clic/tocco ovunque sulla pagina Home (escluso il pulsante mute HUD).
   const miloSlot = stage.querySelector('[data-slot="milo-home"]');
   const unmuteBubble = stage.querySelector('[data-role="milo-unmute-bubble"]');
-  let lastAudioStartTs = 0;
+  let firstGestureUnlocked = false;
+  let lastManualUnlockTs = 0;
 
   const hideUnmuteBubble = () => {
-    unmuteBubble?.classList.add("hidden");
+    if (!unmuteBubble) return;
+    unmuteBubble.classList.remove("block", "opacity-100");
+    unmuteBubble.classList.add("hidden");
   };
 
-  const showUnmuteBubble = () => {
-    if (!audioManager.isMuted()) {
-      unmuteBubble?.classList.remove("hidden");
-    }
-  };
+  if (audioManager.isMuted()) {
+    hideUnmuteBubble();
+  }
 
   const miloPlayer = createMiloVideo({
     src: ASSETS.miloVideo.homeIntro,
@@ -100,30 +100,75 @@ export function mountHomeScene(container, { router, previousRoute }) {
     className: "w-full h-full",
     autoplay: true,
     startDelayMs: 0,
-    playOnFirstClick: true,
+    playOnFirstClick: false,
     mutedLoopFallback: true,
-    onAutoplayBlocked: () => {
-      showUnmuteBubble();
-    },
-    onAudioStarted: () => {
-      lastAudioStartTs = Date.now();
-      hideUnmuteBubble();
-    },
   });
   miloPlayer.video.volume = 1;
   miloSlot.appendChild(miloPlayer.element);
 
-  // Cliccare su Milo lo fa riparlare/ripartire con audio pieno (evitando doppio riavvio sul primo clic sbloccante)
-  miloSlot.addEventListener("click", () => {
-    if (Date.now() - lastAudioStartTs < 350) return;
+  const startMiloWithSound = () => {
+    const v = miloPlayer.video;
     hideUnmuteBubble();
-    miloPlayer.video.muted = audioManager.isMuted();
-    miloPlayer.video.volume = 1;
-    miloPlayer.replay();
+    if (audioManager.isMuted()) return;
+    v.loop = false;
+    v.muted = false;
+    v.volume = 1;
+    miloPlayer.play({ restart: true });
+  };
+
+  const detachFirstHomeGesture = () => {
+    document.removeEventListener("pointerdown", onFirstHomeGesture, true);
+    document.removeEventListener("touchstart", onFirstHomeGesture, true);
+    document.removeEventListener("click", onFirstHomeGesture, true);
+  };
+
+  const onFirstHomeGesture = (e) => {
+    if (firstGestureUnlocked) {
+      detachFirstHomeGesture();
+      return;
+    }
+    // Esclude il pulsante mute nell'HUD (e la navigazione diretta)
+    if (e?.target?.closest?.('[data-hud="audio"]')) {
+      return;
+    }
+    if (e?.target?.closest?.('[data-action="start-adventure"], [data-hud="home"], [data-hud="map"]')) {
+      firstGestureUnlocked = true;
+      detachFirstHomeGesture();
+      hideUnmuteBubble();
+      return;
+    }
+    firstGestureUnlocked = true;
+    lastManualUnlockTs = Date.now();
+    detachFirstHomeGesture();
+    startMiloWithSound();
+  };
+
+  document.addEventListener("pointerdown", onFirstHomeGesture, { capture: true, passive: true });
+  document.addEventListener("touchstart", onFirstHomeGesture, { capture: true, passive: true });
+  document.addEventListener("click", onFirstHomeGesture, { capture: true, passive: true });
+
+  // Verifica reale a 300ms: nasconde il fumetto SOLO se l'audio di Milo è effettivamente partito
+  const autoplayCheckTimer = setTimeout(() => {
+    const v = miloPlayer.video;
+    if (!v.paused && !v.muted && v.volume > 0 && !audioManager.isMuted()) {
+      firstGestureUnlocked = true;
+      detachFirstHomeGesture();
+      hideUnmuteBubble();
+    }
+  }, 300);
+
+  // Cliccare su Milo in seguito lo fa riparlare da capo con audio pieno
+  miloSlot.addEventListener("click", () => {
+    if (Date.now() - lastManualUnlockTs < 350) return;
+    firstGestureUnlocked = true;
+    detachFirstHomeGesture();
+    startMiloWithSound();
   });
 
   const startBtn = stage.querySelector('[data-action="start-adventure"]');
   startBtn.addEventListener("click", () => {
+    clearTimeout(autoplayCheckTimer);
+    detachFirstHomeGesture();
     hideUnmuteBubble();
     miloPlayer.stop();
     audioManager.playMusic(ASSETS.musiche.happyKids, { volume: 0.25, loop: true });
@@ -131,6 +176,8 @@ export function mountHomeScene(container, { router, previousRoute }) {
   });
 
   return () => {
+    clearTimeout(autoplayCheckTimer);
+    detachFirstHomeGesture();
     miloPlayer.destroy();
   };
 }
